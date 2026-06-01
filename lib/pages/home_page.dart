@@ -1,6 +1,4 @@
 import 'dart:math';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:sagatunes/data/mock_artists.dart';
 import 'package:sagatunes/utils/app_Strings.dart';
@@ -21,7 +19,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         titleSpacing: 0,
         leading: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(12.0),
           child: CircleAvatar(
             backgroundColor: AppColors.background,
             child: const Icon(                     //TODO: CHOOSE AVATAR FOR THE PROFILE

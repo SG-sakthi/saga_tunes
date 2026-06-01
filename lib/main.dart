@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sagatunes/pages/home_page.dart';
+
+import 'package:sagatunes/pages/main_page.dart';
 import 'package:sagatunes/theme/app_theme.dart';
 
 void main() {
@@ -15,7 +16,7 @@ class SagaApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home:const HomePage(),
+      home: MainPage(),
     );
   }
 }

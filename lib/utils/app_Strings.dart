@@ -7,4 +7,5 @@ class AppStrings {
   static const String library = 'Library';
   static const String profile = 'Profile';
   static const String userName = 'Sakthi';
+  static const String Logo = 'assets/Logos/Logo.png';
 }
