@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sagatunes/data/mock_songs.dart';
 import 'package:sagatunes/models/songs.dart';
+import 'package:sagatunes/pages/songPlayingPage.dart';
 import 'package:sagatunes/widgets/MusicListCards.dart';
 import '../utils/colors.dart';
 import '../widgets/titleWidget.dart';
@@ -66,18 +67,30 @@ class _SearchBarPageState extends State<SearchBarPage>{
             child: ListView.builder(
               itemCount: filteredSongs.length,
               itemBuilder: (context, index) {
-                return ListTile(
-                  leading: ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: Image.asset(
-                      filteredSongs[index].image,
-                      width: 50,
-                      height: 50,
-                      fit: BoxFit.cover,
+                return GestureDetector(
+                  child: ListTile(
+                    onTap: (){
+                      Navigator.push(context,
+                          MaterialPageRoute(
+                            builder:(_) =>SongPlayingPage(
+                                image: song[index].image,
+                                artist: song[index].artist,
+                                songName:song[index].title),
+                          )
+                      );
+                    },
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Image.asset(
+                        filteredSongs[index].image,
+                        width: 50,
+                        height: 50,
+                        fit: BoxFit.cover,
+                      ),
                     ),
+                    title: Text(filteredSongs[index].title),
+                    subtitle: Text(filteredSongs[index].artist),
                   ),
-                  title: Text(filteredSongs[index].title),
-                  subtitle: Text(filteredSongs[index].artist),
                 );
               },
             ),

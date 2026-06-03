@@ -22,7 +22,7 @@ final List<Songs> song =[
     artist: 'Santhosh Narayanan',
   ),
   Songs(image: "assets/SongCards/5.png",
-      title: "Aura 10/10",
+      title: "Aura 10/10(From - Meesaya Murukku 2)",
       artist: "Hip Hop Aadi"),
 
   Songs(image: "assets/SongCards/6.png",

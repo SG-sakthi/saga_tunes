@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:sagatunes/data/mock_artists.dart';
+import 'package:sagatunes/pages/songPlayingPage.dart';
 import 'package:sagatunes/utils/app_Strings.dart';
 import 'package:sagatunes/utils/colors.dart';
 import 'package:sagatunes/widgets/MusicCards.dart';
@@ -80,7 +81,16 @@ class HomePage extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   itemCount: min(4, song.length),
                   itemBuilder: (context, index){
-                    return MusicCards(image: song[index].image, songName: song[index].title, musicDirector: song[index].artist);
+                    return MusicCards(image: song[index].image, songName: song[index].title, musicDirector: song[index].artist,onTap: (){
+                      Navigator.push(context,
+                          MaterialPageRoute(
+                            builder:(_) =>SongPlayingPage(
+                                image: song[index].image,
+                                artist: song[index].artist,
+                                songName:song[index].title),
+                          )
+                      );
+                    },);
                   }
                 )
               ),
@@ -91,7 +101,21 @@ class HomePage extends StatelessWidget {
                     itemCount: min(4, song.length-4),
                     itemBuilder: (context, index){
                       final songIndex = index +4;
-                      return MusicCards(image: song[songIndex].image, songName: song[songIndex].title, musicDirector: song[songIndex].artist);
+                      return MusicCards(
+                        image: song[songIndex].image,
+                        songName: song[songIndex].title,
+                        musicDirector: song[songIndex].artist,
+                        onTap: (){
+                          Navigator.push(context,
+                          MaterialPageRoute(
+                              builder:(_) =>SongPlayingPage(
+                                  image: song[songIndex].image,
+                                  artist: song[songIndex].artist,
+                                  songName:song[songIndex].title),
+                          )
+                          );
+                      },
+                      );
                     }
                 )
             ),
@@ -113,7 +137,16 @@ class HomePage extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     itemCount:song.length,
                     itemBuilder: (context, index){
-                      return MusicCards(image: song[index].image, songName: song[index].title, musicDirector: song[index].artist);
+                      return MusicCards(image: song[index].image, songName: song[index].title, musicDirector: song[index].artist,onTap: (){
+                        Navigator.push(context,
+                            MaterialPageRoute(
+                              builder:(_) =>SongPlayingPage(
+                                  image: song[index].image,
+                                  artist: song[index].artist,
+                                  songName:song[index].title),
+                            )
+                        );
+                      },);
                     }
                 )
             ),
@@ -125,7 +158,16 @@ class HomePage extends StatelessWidget {
                     itemCount:song.length,
                     itemBuilder: (context, index){
                       final reverseIndex = song.length -1-index;
-                      return MusicCards(image: song[reverseIndex].image, songName: song[reverseIndex].title, musicDirector: song[reverseIndex].artist);
+                      return MusicCards(image: song[reverseIndex].image, songName: song[reverseIndex].title, musicDirector: song[reverseIndex].artist,onTap: (){
+                        Navigator.push(context,
+                            MaterialPageRoute(
+                              builder:(_) =>SongPlayingPage(
+                                  image: song[reverseIndex].image,
+                                  artist: song[reverseIndex].artist,
+                                  songName:song[reverseIndex].title),
+                            )
+                        );
+                      },);
                     }
                 )
             ),
