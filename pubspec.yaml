@@ -8,7 +8,6 @@ version: 1.0.0+1
 environment:
   sdk: ^3.12.0
 
-
 dependencies:
   native_glass_navbar: ^1.0.2
   floating_navbar: ^3.0.0
@@ -24,14 +23,20 @@ dependencies:
   google_fonts: ^8.1.0
   material_floating_search_bar_2: ^0.5.0
   marquee: ^2.3.0
+  http: ^1.6.0
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-
   flutter_lints: ^6.0.0
 
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/Logos/AppLogo.png"
+  adaptive_icon_background: "#121111FF"
+  adaptive_icon_foreground: "assets/Logos/AppLogo.png"
 
 flutter:
   assets:
@@ -40,6 +45,4 @@ flutter:
     - assets/Logos/
     - assets/SearchCards/
 
-
   uses-material-design: true
-

@@ -27,7 +27,7 @@ class MusicCards extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(3),
-                child: Image.asset(
+                child: Image.network(
                   image,
                   width: 120,
                   height: 120,

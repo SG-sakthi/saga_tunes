@@ -15,7 +15,7 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int currentIndex = 0;
 
-  final List<Widget> pages = const [
+  final List<Widget> pages =  [
     HomePage(),
     SearchPage(),
     LibraryPage(),

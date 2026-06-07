@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sagatunes/data/mock_songs.dart';
-import 'package:sagatunes/models/songs.dart';
 import 'package:sagatunes/pages/songPlayingPage.dart';
-import 'package:sagatunes/widgets/MusicListCards.dart';
+import 'package:sagatunes/services/jiosaavn_service.dart';
+import '../models/api_songs.dart';
 import '../utils/colors.dart';
 import '../widgets/titleWidget.dart';
 
@@ -12,17 +11,54 @@ class SearchBarPage extends StatefulWidget {
   State<SearchBarPage> createState() => _SearchBarPageState();
 }
 class _SearchBarPageState extends State<SearchBarPage>{
-  List<Songs> filteredSongs = List.from(song);
-  // Create a function to searchSongs
-  void searchSongs( String query){
-    setState(() {
-      filteredSongs = song.where((s){
-        return s.title.toLowerCase().contains(query.toLowerCase()) ||
-            s.artist.toLowerCase().contains(query.toLowerCase());
-      }).toList();
-    });
-  }
+  List<ApiSongs> songs =[];
+  bool isLoading =false;
+
   @override
+  void initState() {
+    super.initState();
+    loadDefaultSongs();
+  }
+
+  Future<void> loadDefaultSongs() async {
+    try {
+      final results = await JioSaavnService.searchSongs("Tamil");
+
+      setState(() {
+        songs = results;
+      });
+    } catch (e) {
+      print(e);
+    }
+  }
+  // Create a function to searchSongs
+ Future<void>searchSongs(String query) async{
+   if(query.isEmpty){
+     setState(() {
+       songs =[];
+     });
+     return;
+   }
+   setState(() {
+     isLoading =true;
+   });
+   try {
+     final results = await JioSaavnService.searchSongs(query);
+     setState(() {
+       songs =results;
+     });
+   }catch(e){
+     print(e);
+   }
+
+
+   setState(() {
+     isLoading =false;
+   });
+ }
+
+  @override
+
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
@@ -65,31 +101,34 @@ class _SearchBarPageState extends State<SearchBarPage>{
           ),
           Expanded(
             child: ListView.builder(
-              itemCount: filteredSongs.length,
+              itemCount: songs.length,
               itemBuilder: (context, index) {
                 return GestureDetector(
                   child: ListTile(
                     onTap: (){
+                      print("Selected Song ID: ${songs[index].id}");
                       Navigator.push(context,
                           MaterialPageRoute(
                             builder:(_) =>SongPlayingPage(
-                                image: song[index].image,
-                                artist: song[index].artist,
-                                songName:song[index].title),
+                                image: songs[index].image,
+                                artist: songs[index].artist,
+                                songName:songs[index].title,
+                                songId : songs[index].id),
+
                           )
                       );
                     },
                     leading: ClipRRect(
                       borderRadius: BorderRadius.circular(6),
-                      child: Image.asset(
-                        filteredSongs[index].image,
+                      child: Image.network(
+                        songs[index].image,
                         width: 50,
                         height: 50,
                         fit: BoxFit.cover,
-                      ),
+                      )
                     ),
-                    title: Text(filteredSongs[index].title),
-                    subtitle: Text(filteredSongs[index].artist),
+                    title: Text(songs[index].title),
+                    subtitle: Text(songs[index].artist),
                   ),
                 );
               },

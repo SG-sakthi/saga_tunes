@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sagatunes/data/mock_artists.dart';
 import 'package:sagatunes/pages/Search_BarPage.dart';
 import 'package:sagatunes/widgets/searchPageCards.dart';
 import '../data/category.dart';
@@ -84,9 +83,8 @@ class SearchPage extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: const EdgeInsets.symmetric(vertical: 12),
-              itemCount: artists.length,
-              gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+              itemCount: searchCategory.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 0,
                 mainAxisSpacing: 12,
@@ -97,7 +95,6 @@ class SearchPage extends StatelessWidget {
                   title: searchCategory[index].searchTitle,
                   image: searchCategory[index].titleBG,
                 );
-
               },
             ),
           ],
